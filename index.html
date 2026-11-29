@@ -10,7 +10,6 @@
 main{width:min(900px,100%);margin:auto;padding:24px 18px 48px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.brand{font-weight:800;letter-spacing:.04em;color:var(--accent);font-size:.9rem}.pill{border:1px solid #49617e;border-radius:99px;padding:6px 11px;color:var(--muted);font-size:.82rem}
 h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.05;margin:10px 0}.sub{color:var(--muted);max-width:650px}.panel{background:rgba(27,41,64,.92);border:1px solid #354a67;border-radius:20px;padding:22px;box-shadow:0 18px 50px #0003}
 label{display:block;font-weight:650;margin:18px 0 7px}select,button{font:inherit}select{width:100%;padding:13px;border-radius:12px;background:#f0f3f8;color:#172235;border:0}
-input{font:inherit;color:#172235}.group-edit{background:#142238;border:1px solid #354a67;border-radius:13px;padding:13px;margin:12px 0}.group-edit h3{margin:0 0 8px;font-size:1rem}.edit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.edit-grid input{width:100%;padding:10px;border-radius:9px;border:0;background:#edf1f7;color:#172235}
 button{cursor:pointer;border:0;border-radius:12px;padding:12px 16px;font-weight:750;transition:transform .12s,opacity .12s}button:active{transform:scale(.98)}button:disabled{opacity:.4;cursor:not-allowed}.primary{background:var(--accent);color:#102035}.secondary{background:#334963;color:var(--ink);border:1px solid #536b89}.small{padding:8px 11px;font-size:.9rem}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.hidden{display:none!important}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.stat{background:#142238;border-radius:13px;padding:11px;text-align:center}.stat b{display:block;font-size:1.25rem}.stat span{font-size:.78rem;color:var(--muted)}
@@ -25,7 +24,7 @@ button{cursor:pointer;border:0;border-radius:12px;padding:12px 16px;font-weight:
 </head>
 <body>
 <main>
-  <div class="top"><div class="brand">⚛ FYSIKK LAB</div><div class="pill">CONNECTIONS · KOBLE BEGREPENE</div></div>
+  <div class="top"><div class="brand">⚛ FYSIKK 1 MED STIAN</div><div class="pill">CONNECTIONS · KOBLE FAGBEGREPENE</div></div>
   <section id="home" class="panel">
     <p class="brand">VELKOMMEN TIL UTFORDRINGEN</p>
     <h1>Fysikk<br>Connections</h1>
@@ -34,28 +33,15 @@ button{cursor:pointer;border:0;border-radius:12px;padding:12px 16px;font-weight:
     <select id="boardSelect"></select>
     <div class="row" style="margin-top:16px">
       <button class="primary" id="startBtn">Start spillet →</button>
-      <button class="secondary" id="teacherBtn">Lærervisning</button>
-      <button class="secondary" id="editorBtn">Lag eget brett</button>
+      <button class="secondary" id="teacherBtn">Ikke trykk</button>
     </div>
     <p class="note">Spillet fungerer på mobil, nettbrett og PC. Hver elev spiller på sin egen enhet.</p>
   </section>
 
   <section id="teacher" class="panel hidden">
-    <div class="row between"><div><p class="brand">LÆRERVISNING</p><h2 style="margin:4px 0">Brettoversikt</h2></div><button class="secondary small" id="backHome">Tilbake</button></div>
-    <p class="sub">Velg et brett for å se fasiten og planlegge aktiviteten. Elevene får ikke se denne oversikten i vanlig spillmodus.</p>
+    <div class="row between"><div><p class="brand">FASIT</p><h2 style="margin:4px 0">Brettoversikt</h2></div><button class="secondary small" id="backHome">Tilbake</button></div>
+    <p class="sub">Her er fasiten. Bruk den klokt.</p>
     <div id="answerKey"></div>
-  </section>
-
-
-  <section id="editor" class="panel hidden">
-    <div class="row between"><div><p class="brand">BRETTBYGGER</p><h2 style="margin:4px 0">Lag ditt eget brett</h2></div><button class="secondary small" id="editorBack">Tilbake</button></div>
-    <p class="sub">Skriv inn fire kategorier med fire begreper i hver. Når du er ferdig, kan du laste ned en ny spillfil med brettet inkludert. Alt skjer lokalt i nettleseren.</p>
-    <label for="customTopic">Tema / fagområde</label><input id="customTopic" maxlength="50" placeholder="F.eks. Magnetisme og elektromagnetisme" style="width:100%;padding:12px;border-radius:10px;border:0">
-    <label for="customTitle">Tittel på brettet</label><input id="customTitle" maxlength="70" placeholder="F.eks. Magnetiske sammenhenger" style="width:100%;padding:12px;border-radius:10px;border:0">
-    <div id="groupEditor"></div>
-    <div id="editorFeedback" class="feedback" aria-live="polite">Fyll inn alle feltene. Hver kategori må ha fire ulike begreper.</div>
-    <div class="actions"><button class="primary" id="downloadCustom">Last ned spill med mitt brett</button><button class="secondary" id="previewCustom">Forhåndsvis fasit</button></div>
-    <p class="note">Tips: Bruk korte begreper. Pass på at hvert begrep bare brukes én gang på brettet. Den nedlastede filen kan publiseres på GitHub Pages og deles med elevene.</p>
   </section>
 
   <section id="game" class="panel hidden">
@@ -82,7 +68,7 @@ button{cursor:pointer;border:0;border-radius:12px;padding:12px 16px;font-weight:
     <div id="finalGroups" class="solved"></div>
     <div class="row"><button class="primary" id="againBtn">Spill et nytt brett</button><button class="secondary" id="homeBtn">Til hovedmeny</button></div>
   </section>
-  <div class="footer">Fysikk Connections · Spillet sender ikke inn elevsvar eller poeng. Ingen konto eller innlogging.</div>
+  <div class="footer">Fysikk Connections · Laget for læring gjennom begrepskoblinger</div>
 </main>
 <script>
 const boards = [
@@ -125,56 +111,14 @@ const boards = [
 ];
 const $=id=>document.getElementById(id);
 let boardIndex=0, selected=[], solved=[], mistakes=0, deck=[];
-function show(id){["home","teacher","editor","game","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function show(id){["home","teacher","game","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
 function shuffle(a){let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
 function init(){
   $("boardSelect").innerHTML=boards.map((b,i)=>`<option value="${i}">${b.topic} – ${b.title}</option>`).join("");
   $("boardSelect").addEventListener("change",()=>boardIndex=+$("boardSelect").value);
   $("startBtn").onclick=startGame;$("teacherBtn").onclick=teacherView;$("backHome").onclick=()=>show("home");
-  $("editorBtn").onclick=editorView;$("editorBack").onclick=()=>show("home");
-  $("downloadCustom").onclick=downloadCustomBoard;$("previewCustom").onclick=previewCustomBoard;
-  buildEditorFields();
   $("quitBtn").onclick=()=>show("home");$("checkBtn").onclick=check;$("shuffleBtn").onclick=()=>{deck=shuffle(deck);renderTiles()};
   $("clearBtn").onclick=clearSelection;$("againBtn").onclick=()=>{show("home");startGame()};$("homeBtn").onclick=()=>show("home");
-  teacherView();
-}
-
-function buildEditorFields(){
-  const host=$("groupEditor");
-  host.innerHTML=Array.from({length:4},(_,g)=>`<div class="group-edit"><h3>Kategori ${g+1}</h3><label>Kategorinavn</label><input class="cat-name" maxlength="55" placeholder="F.eks. Magnetiske størrelser"><div class="edit-grid">${Array.from({length:4},(_,w)=>`<input class="cat-word" maxlength="35" placeholder="Begrep ${w+1}" aria-label="Begrep ${w+1} i kategori ${g+1}">`).join("")}</div></div>`).join("");
-}
-function readCustomBoard(){
-  const topic=$("customTopic").value.trim(),title=$("customTitle").value.trim();
-  const names=[...document.querySelectorAll(".cat-name")].map(x=>x.value.trim());
-  const wordInputs=[...document.querySelectorAll(".cat-word")];
-  const groups=[];
-  for(let g=0;g<4;g++){
-    const words=wordInputs.slice(g*4,g*4+4).map(x=>x.value.trim());
-    if(!names[g]||words.some(x=>!x))throw new Error("Fyll inn navn og fire begreper i alle kategoriene.");
-    if(new Set(words.map(x=>x.toLocaleLowerCase("nb"))).size!==4)throw new Error("Begrepene i hver kategori må være ulike.");
-    groups.push([names[g],words]);
-  }
-  const all=groups.flatMap(g=>g[1]).map(x=>x.toLocaleLowerCase("nb"));
-  if(new Set(all).size!==16)throw new Error("Hvert begrep må bare brukes én gang på hele brettet.");
-  if(!topic||!title)throw new Error("Fyll inn både tema og tittel.");
-  return {topic:topic.toUpperCase(),title,groups};
-}
-function editorView(){show("editor");$("editorFeedback").className="feedback";$("editorFeedback").textContent="Fyll inn alle feltene. Hver kategori må ha fire ulike begreper."}
-function previewCustomBoard(){
-  try{const b=readCustomBoard();$("editorFeedback").className="feedback good";$("editorFeedback").textContent=b.groups.map(g=>g[0]+": "+g[1].join(", ")).join("  |  ");}
-  catch(e){$("editorFeedback").className="feedback bad";$("editorFeedback").textContent=e.message;}
-}
-function downloadCustomBoard(){
-  try{
-    const b=readCustomBoard();
-    const source=document.documentElement.outerHTML;
-    const injected=source.replace("const boards = [","const boards = ["+JSON.stringify(b)+",");
-    const blob=new Blob(["<!doctype html>\\n"+injected],{type:"text/html;charset=utf-8"});
-    const url=URL.createObjectURL(blob),a=document.createElement("a");
-    a.href=url;a.download="fysikk-connections-egne-brett.html";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
-    $("editorFeedback").className="feedback good";
-    $("editorFeedback").textContent="Ferdig! Den nye spillfilen er lastet ned med brettet ditt inkludert.";
-  }catch(e){$("editorFeedback").className="feedback bad";$("editorFeedback").textContent=e.message;}
 }
 function teacherView(){
   const b=boards[boardIndex];$("answerKey").innerHTML=b.groups.map(g=>`<div class="group" style="margin:9px 0"><strong>${g[0]}</strong><span>${g[1].join(" · ")}</span></div>`).join("");
