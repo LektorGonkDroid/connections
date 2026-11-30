@@ -33,7 +33,7 @@ button{cursor:pointer;border:0;border-radius:12px;padding:12px 16px;font-weight:
     <select id="boardSelect"></select>
     <div class="row" style="margin-top:16px">
       <button class="primary" id="startBtn">Start spillet →</button>
-      <button class="secondary" id="teacherBtn">Ikke trykk</button>
+      <button class="secondary" id="teacherBtn">Fasit</button>
     </div>
     <p class="note">Spillet fungerer på mobil, nettbrett og PC. Hver elev spiller på sin egen enhet.</p>
   </section>
@@ -72,18 +72,19 @@ button{cursor:pointer;border:0;border-radius:12px;padding:12px 16px;font-weight:
 </main>
 <script>
 const boards = [
-{topic:"MEKANIKK",title:"Bevegelse og krefter",groups:[
-["Fart og bevegelse",["Fart","Gjennomsnittsfart","Strekning","Tid"]],
-["Newtons lover",["Treghet","Kraft","Masse","Akselerasjon"]],
-["Sirkelbevegelse",["Sentrum","Radius","Omløpstid","Sentripetalkraft"]],
-["Enheter",["Meter","Sekund","Newton","Meter per sekund"]]
+
+{topic:"LETT 1",title:" ",groups:[
+["Bølgeegenskaper",["Frekvens","Bølgelengde","Amplitude","Periode"]],
+["Elektromagnetisk stråling",["Radio","Mikro","Infrarød","Ultrafiolett"]],
+["Lysfenomener",["Refleksjon","Brytning","Diffraksjon","Interferens"]],
+["Enheter",["Hertz","Joule","Sekund","Nanometer"]]
 ]},
 
-{topic:"BØLGER OG LYS",title:"Bølger og lys",groups:[
-["Bølgeegenskaper",["Frekvens","Bølgelengde","Amplitude","Periode"]],
-["Elektromagnetisk stråling",["Radiobølger","Mikrobølger","Infrarød","Ultrafiolett"]],
-["Lysfenomener",["Refleksjon","Brytning","Diffraksjon","Interferens"]],
-["Enheter og størrelser",["Hertz","Meter","Sekund","Nanometer"]]
+{topic:"MIDDELS 1",title:" ",groups:[
+["Vektorstørrelser",["Fart","Akselerasjon","Posisjon","Kraft"]],
+["___lys",["Synlig","Sol","Blink","Laser"]],
+["Skalare størrelser",["Masse","Tid","Temperatur","Energi"]],
+["Enheter",["Meter","Tomme","Newton","Kelvin"]]
 ]}
 ];
 const $=id=>document.getElementById(id);
